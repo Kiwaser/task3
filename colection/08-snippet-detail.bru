@@ -1,0 +1,21 @@
+meta {
+  name: 08 Snippet detail
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("id matches", function () {
+    expect(res.body.id).to.equal(bru.getVar("snippetId"));
+  });
+}

@@ -1,0 +1,27 @@
+meta {
+  name: 02 Users list
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/users/
+  body: none
+  auth: none
+}
+
+script:post-response {
+  if (res.body.results && res.body.results.length) {
+    bru.setVar("userId", res.body.results[0].id);
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("paginated response", function () {
+    expect(res.body).to.have.property("results");
+  });
+}

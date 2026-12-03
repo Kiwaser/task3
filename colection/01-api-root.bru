@@ -1,0 +1,22 @@
+meta {
+  name: 01 API root
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("has snippets and users links", function () {
+    expect(res.body).to.have.property("snippets");
+    expect(res.body).to.have.property("users");
+  });
+}

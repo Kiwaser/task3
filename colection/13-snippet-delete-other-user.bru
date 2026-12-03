@@ -1,0 +1,22 @@
+meta {
+  name: 13 Delete snippet by another user (403)
+  type: http
+  seq: 13
+}
+
+delete {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: user
+  password: user
+}
+
+tests {
+  test("403 for non-owner", function () {
+    expect(res.status).to.equal(403);
+  });
+}

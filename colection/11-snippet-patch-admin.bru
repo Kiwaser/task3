@@ -1,0 +1,32 @@
+meta {
+  name: 11 Partial update PATCH (admin)
+  type: http
+  seq: 11
+}
+
+patch {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: admin
+  password: admin
+}
+
+body:json {
+  {
+    "title": "Patched by admin"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("title patched", function () {
+    expect(res.body.title).to.equal("Patched by admin");
+  });
+}

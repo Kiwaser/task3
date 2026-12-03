@@ -1,0 +1,21 @@
+meta {
+  name: 09 Snippet highlight (HTML)
+  type: http
+  seq: 9
+}
+
+get {
+  url: {{baseUrl}}/snippets/{{snippetId}}/highlight/
+  body: none
+  auth: none
+}
+
+headers {
+  Accept: text/html
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}

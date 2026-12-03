@@ -1,0 +1,22 @@
+meta {
+  name: 14 Delete snippet (admin)
+  type: http
+  seq: 14
+}
+
+delete {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: basic
+}
+
+auth:basic {
+  username: admin
+  password: admin
+}
+
+tests {
+  test("status 204", function () {
+    expect(res.status).to.equal(204);
+  });
+}

@@ -1,0 +1,32 @@
+meta {
+  name: 12 Update snippet by another user (403)
+  type: http
+  seq: 12
+}
+
+put {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: user
+  password: user
+}
+
+body:json {
+  {
+    "title": "Updated by admin",
+    "code": "print('updated')\n",
+    "linenos": true,
+    "language": "python",
+    "style": "friendly"
+  }
+}
+
+tests {
+  test("403 for non-owner", function () {
+    expect(res.status).to.equal(403);
+  });
+}

@@ -1,0 +1,27 @@
+meta {
+  name: 06 Create snippet without auth (denied)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/snippets/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "title": "Hello from Bruno",
+    "code": "print('hello, world')\n",
+    "linenos": false,
+    "language": "python",
+    "style": "friendly"
+  }
+}
+
+tests {
+  test("401 or 403 without credentials", function () {
+    expect([401, 403]).to.include(res.status);
+  });
+}

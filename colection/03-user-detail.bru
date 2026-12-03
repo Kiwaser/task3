@@ -1,0 +1,22 @@
+meta {
+  name: 03 User detail
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/users/{{userId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("has username and snippets", function () {
+    expect(res.body).to.have.property("username");
+    expect(res.body).to.have.property("snippets");
+  });
+}

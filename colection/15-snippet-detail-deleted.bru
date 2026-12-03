@@ -1,0 +1,17 @@
+meta {
+  name: 15 Snippet detail after delete (404)
+  type: http
+  seq: 15
+}
+
+get {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 404", function () {
+    expect(res.status).to.equal(404);
+  });
+}

@@ -1,0 +1,22 @@
+meta {
+  name: 04 Snippets list (no auth)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/snippets/
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("paginated response", function () {
+    expect(res.body).to.have.property("count");
+    expect(res.body).to.have.property("results");
+  });
+}

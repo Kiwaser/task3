@@ -1,0 +1,36 @@
+meta {
+  name: 10 Update snippet PUT (admin)
+  type: http
+  seq: 10
+}
+
+put {
+  url: {{baseUrl}}/snippets/{{snippetId}}/
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: admin
+  password: admin
+}
+
+body:json {
+  {
+    "title": "Updated by admin",
+    "code": "print('updated')\n",
+    "linenos": true,
+    "language": "python",
+    "style": "friendly"
+  }
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+
+  test("title updated", function () {
+    expect(res.body.title).to.equal("Updated by admin");
+  });
+}

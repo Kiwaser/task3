@@ -1,0 +1,42 @@
+meta {
+  name: 07 Create snippet (admin)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/snippets/
+  body: json
+  auth: basic
+}
+
+auth:basic {
+  username: admin
+  password: admin
+}
+
+body:json {
+  {
+    "title": "Hello from Bruno",
+    "code": "print('hello, world')\n",
+    "linenos": false,
+    "language": "python",
+    "style": "friendly"
+  }
+}
+
+script:post-response {
+  if (res.status === 201) {
+    bru.setVar("snippetId", res.body.id);
+  }
+}
+
+tests {
+  test("status 201", function () {
+    expect(res.status).to.equal(201);
+  });
+
+  test("owner is admin", function () {
+    expect(res.body.owner).to.equal("admin");
+  });
+}

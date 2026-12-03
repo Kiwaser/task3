@@ -1,0 +1,17 @@
+meta {
+  name: 05 Snippets list (.json suffix)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/snippets.json
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 200", function () {
+    expect(res.status).to.equal(200);
+  });
+}
